@@ -3,6 +3,10 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { ExternalLink } from 'lucide-react';
+import trvlclkVideo from '../assets/projects/Trvlclk.mp4';
+import microplasticsVideo from '../assets/projects/microplastics.mp4';
+import solaVideo from '../assets/projects/sola.mp4';
+import admeVideo from '../assets/projects/adtomeme.mp4';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -45,7 +49,7 @@ const PROJECTS: Project[] = [
     tech: ['LLMs', 'LangChain', 'Gemini Audio', 'Twilio', 'Google Maps', 'Google Calendar', 'Vector Database'],
     github: 'https://github.com/Niranjan-23',
     live: null,
-    video: '/assets/project4.mp4',
+    video: solaVideo,
   },
   {
     id: 1,
@@ -59,7 +63,7 @@ const PROJECTS: Project[] = [
     tech: ['Computer Vision', 'Roboflow', 'Artificial Intelligence', 'Image Processing', 'Python'],
     github: 'https://github.com/Niranjan-23',
     live: null,
-    video: '/assets/project3.mp4',
+    video: microplasticsVideo,
   },
   {
     id: 2,
@@ -72,8 +76,8 @@ const PROJECTS: Project[] = [
     ],
     tech: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT', 'WebSockets', 'MERN Stack'],
     github: 'https://github.com/Niranjan-23',
-    live: 'https://github.com/Niranjan-23',
-    video: '/assets/project2.mp4',
+    live: 'https://trvlclk.onrender.com',
+    video: trvlclkVideo,
   },
   {
     id: 3,
@@ -87,7 +91,7 @@ const PROJECTS: Project[] = [
     tech: ['JavaScript', 'Chrome Extension API', 'Gemini API', 'Imgflip API', 'MutationObserver'],
     github: 'https://github.com/Niranjan-23',
     live: null,
-    video: '/assets/project1.mp4',
+    video: admeVideo,
   },
 ];
 
@@ -124,7 +128,7 @@ const ProjectVideo: React.FC<{ src: string; title: string; isActive: boolean }> 
         src={src}
         muted loop playsInline
         aria-label={`Preview for ${title}`}
-        className={`w-full h-full object-cover pt-7 transition-opacity duration-700
+        className={`w-full h-full object-contain pt-7 transition-opacity duration-700
                     ${loaded ? 'opacity-100' : 'opacity-0'}`}
         onLoadedData={() => setLoaded(true)}
       />
@@ -426,16 +430,18 @@ export const Projects: React.FC = () => {
                     }}
                   />
 
-                  <div className="anim-el flex-shrink-0 p-5" style={{ width: '58%' }}>
-                    <ProjectVideo src={project.video} title={project.title} isActive={isActive} />
+                  <div className="anim-el flex-shrink-0 p-3 flex items-center justify-center" style={{ width: '66%' }}>
+                    <div className="w-full max-h-full aspect-[1906/1036]">
+                      <ProjectVideo src={project.video} title={project.title} isActive={isActive} />
+                    </div>
                   </div>
 
                   <div
                     className="absolute top-8 bottom-8 w-px bg-white/[0.05]"
-                    style={isVideoLeft ? { left: '58%' } : { right: '58%' }}
+                    style={isVideoLeft ? { left: '66%' } : { right: '66%' }}
                   />
 
-                  <div className="flex flex-col justify-center px-10 lg:px-12 py-10 min-w-0" style={{ width: '42%' }}>
+                  <div className="flex flex-col justify-center px-8 lg:px-10 py-10 min-w-0" style={{ width: '34%' }}>
                     <div className="anim-el flex items-center gap-3 mb-5">
                       <span className="text-[10px] font-bold tracking-[0.26em] text-brand-green uppercase">
                         {project.category}
@@ -570,7 +576,7 @@ export const Projects: React.FC = () => {
               >
                 {/* Video */}
                 <div className={`w-full ${isVideoLeft ? '' : 'order-2'}`}
-                  style={{ aspectRatio: '16/9' }}>
+                  style={{ aspectRatio: '1906/1036' }}>
                   <div className="relative w-full h-full bg-[#0a0a0c]">
                     <div className="absolute top-0 inset-x-0 h-6 bg-[#1a1a1f] border-b border-white/[0.06]
                                     flex items-center px-2.5 gap-1 z-10">
@@ -579,7 +585,7 @@ export const Projects: React.FC = () => {
                       <span className="w-2 h-2 rounded-full bg-[#28c840]" />
                     </div>
                     <video src={project.video} muted loop playsInline autoPlay
-                      className="w-full h-full object-cover pt-6" />
+                      className="w-full h-full object-contain pt-6" />
                   </div>
                 </div>
 
